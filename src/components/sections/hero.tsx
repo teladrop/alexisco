@@ -22,7 +22,7 @@ const accreditations = [
 
 export function Hero() {
   return (
-    <section className="relative flex flex-col bg-gradient-to-br from-[#F7F9FC] via-white to-[#EAF4FC] overflow-hidden min-h-[88vh] lg:min-h-[92vh]">
+    <section className="relative flex flex-col bg-gradient-to-br from-[#F7F9FC] via-white to-[#EAF4FC] overflow-hidden min-h-[80vh] lg:min-h-[92vh]">
 
       {/* Background decorative */}
       <div className="absolute inset-0 pointer-events-none">
@@ -31,7 +31,7 @@ export function Hero() {
       </div>
 
       {/* Main content */}
-      <div className="container-brand relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center pt-20 pb-6 lg:py-20">
+      <div className="container-brand relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center pt-14 pb-6 lg:py-20">
 
         {/* Left — text */}
         <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
