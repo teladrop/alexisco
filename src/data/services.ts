@@ -21,8 +21,8 @@ export const services: Service[] = [
     shortDescription: "Thorough, professional cleaning for your home — tailored to your schedule and standards.",
     description:
       "Our residential cleaning service delivers a consistent, high-standard clean for homes of all sizes. Whether you need a regular maintenance clean or a detailed deep clean, our trained professionals handle every surface with care and precision.",
-    image: "/alexisco/cleaning-bathroom-branded.jpeg",
-    heroImage: "/alexisco/cleaning-bathroom-branded.jpeg",
+    image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&q=80",
+    heroImage: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1200&q=80",
     icon: "Home",
     includes: [
       "Kitchen and appliance cleaning",
@@ -61,8 +61,8 @@ export const services: Service[] = [
     shortDescription: "Maintaining a clean and professional work environment for offices and commercial spaces.",
     description:
       "We provide reliable, professional cleaning for offices, retail spaces, and commercial premises. A clean workplace reflects your brand, supports employee wellbeing, and creates a positive impression on clients and visitors.",
-    image: "/alexisco/cleaning-window.jpeg",
-    heroImage: "/alexisco/cleaning-window.jpeg",
+    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+    heroImage: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80",
     icon: "Building2",
     includes: [
       "Workstation and desk cleaning",
@@ -101,8 +101,8 @@ export const services: Service[] = [
     shortDescription: "Professional washing, drying and folding — handled with care for your garments and linens.",
     description:
       "Our laundry service takes the effort out of washing, drying, and organising your garments and household linens. We handle each item with the care it deserves, returning everything clean, fresh, and neatly folded or pressed.",
-    image: "/alexisco/cleaning-floor.jpeg",
-    heroImage: "/alexisco/cleaning-floor.jpeg",
+    image: "https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=800&q=80",
+    heroImage: "https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=1200&q=80",
     icon: "Shirt",
     includes: [
       "Washing and drying of clothing",
@@ -140,8 +140,8 @@ export const services: Service[] = [
     shortDescription: "Specialist cleaning for sofas, chairs and fabric furniture — restoring freshness and appearance.",
     description:
       "Over time, upholstered furniture accumulates dust, allergens, and staining. Our specialist upholstery cleaning service uses appropriate techniques and products to restore the appearance and hygiene of your sofas, chairs, and fabric items.",
-    image: "/alexisco/cleaning-bathroom-branded.jpeg",
-    heroImage: "/alexisco/cleaning-bathroom-branded.jpeg",
+    image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80",
+    heroImage: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&q=80",
     icon: "Sofa",
     includes: [
       "Sofa and armchair cleaning",
@@ -179,8 +179,8 @@ export const services: Service[] = [
     shortDescription: "Personal care and lifestyle support — helping you manage your property and daily priorities.",
     description:
       "Our concierge service extends beyond cleaning to provide practical support for your property and lifestyle. From home management coordination to errand assistance, we help our clients maintain an organised, well-managed living environment.",
-    image: "/alexisco/cleaning-window.jpeg",
-    heroImage: "/alexisco/cleaning-window.jpeg",
+    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80",
+    heroImage: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=80",
     icon: "ConciergeBell",
     includes: [
       "Property access coordination",
@@ -218,8 +218,8 @@ export const services: Service[] = [
     shortDescription: "Professional home organisation and space management — creating order that lasts.",
     description:
       "Our decluttering and organisation service helps you reclaim your space. We work methodically through rooms and storage areas to sort, organise, and create a system that makes your home more functional and easier to maintain.",
-    image: "/alexisco/cleaning-floor.jpeg",
-    heroImage: "/alexisco/cleaning-floor.jpeg",
+    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
+    heroImage: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80",
     icon: "LayoutGrid",
     includes: [
       "Room-by-room decluttering",
