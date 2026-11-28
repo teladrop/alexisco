@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronDown, Menu } from "lucide-react";
@@ -39,14 +38,11 @@ export function Header() {
       <div className="container-brand flex h-16 sm:h-18 items-center justify-between gap-4">
         {/* Logo */}
         <Link href="/" className="flex items-center shrink-0">
-          <Image
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             src="/alexisco/logo.png"
             alt="Alexis & Co"
-            width={2086}
-            height={754}
             className="h-10 sm:h-12 w-auto object-contain"
-            priority
-            unoptimized
           />
         </Link>
 
@@ -118,13 +114,11 @@ export function Header() {
             <SheetHeader className="p-5 pb-4 border-b border-[#EAF4FC]">
               <SheetTitle asChild>
                 <Link href="/" className="flex items-center" onClick={() => setMobileOpen(false)}>
-                  <Image
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
                     src="/alexisco/logo.png"
                     alt="Alexis & Co"
-                    width={2086}
-                    height={754}
                     className="h-9 w-auto object-contain"
-                    unoptimized
                   />
                 </Link>
               </SheetTitle>

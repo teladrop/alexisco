@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { IconFacebook, IconInstagram, IconTwitterX, IconLinkedin } from "@/src/components/ui/social-icons";
 import { brand } from "@/src/config/brand";
@@ -34,13 +33,11 @@ export function Footer() {
           {/* Brand */}
           <div className="lg:col-span-1">
             <Link href="/" className="inline-flex mb-5">
-              <Image
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src="/alexisco/logo.png"
                 alt="Alexis & Co"
-                width={2086}
-                height={754}
-                className="h-11 w-auto object-contain brightness-0 invert"
-                unoptimized
+                className="h-11 w-auto object-contain rounded-lg bg-white px-2 py-1"
               />
             </Link>
             <p className="text-[#93B8D8] text-sm leading-relaxed mb-6 max-w-xs">
