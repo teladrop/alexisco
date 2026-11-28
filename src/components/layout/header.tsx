@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronDown, Menu } from "lucide-react";
@@ -37,14 +38,15 @@ export function Header() {
     )}>
       <div className="container-brand flex h-16 sm:h-18 items-center justify-between gap-4">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 shrink-0">
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#082C63] flex items-center justify-center">
-            <span className="text-white font-bold text-sm font-serif">A</span>
-          </div>
-          <div className="leading-tight">
-            <div className="font-serif font-bold text-[#082C63] text-base sm:text-lg leading-none">ALEXIS</div>
-            <div className="text-[9px] sm:text-[10px] text-[#0878D1] font-semibold tracking-widest leading-none">&amp; CO</div>
-          </div>
+        <Link href="/" className="flex items-center shrink-0">
+          <Image
+            src="/alexisco/logo.png"
+            alt="Alexis & Co"
+            width={140}
+            height={48}
+            className="h-10 sm:h-12 w-auto object-contain"
+            priority
+          />
         </Link>
 
         {/* Desktop Nav */}
@@ -114,14 +116,14 @@ export function Header() {
           <SheetContent side="right" className="w-[85vw] max-w-sm p-0 flex flex-col bg-white">
             <SheetHeader className="p-5 pb-4 border-b border-[#EAF4FC]">
               <SheetTitle asChild>
-                <Link href="/" className="flex items-center gap-2" onClick={() => setMobileOpen(false)}>
-                  <div className="w-8 h-8 rounded-lg bg-[#082C63] flex items-center justify-center">
-                    <span className="text-white font-bold text-sm">A</span>
-                  </div>
-                  <div>
-                    <div className="font-serif font-bold text-[#082C63] text-base leading-none">ALEXIS</div>
-                    <div className="text-[9px] text-[#0878D1] font-semibold tracking-widest leading-none">&amp; CO</div>
-                  </div>
+                <Link href="/" className="flex items-center" onClick={() => setMobileOpen(false)}>
+                  <Image
+                    src="/alexisco/logo.png"
+                    alt="Alexis & Co"
+                    width={120}
+                    height={40}
+                    className="h-9 w-auto object-contain"
+                  />
                 </Link>
               </SheetTitle>
             </SheetHeader>

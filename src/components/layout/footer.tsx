@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { IconFacebook, IconInstagram, IconTwitterX, IconLinkedin } from "@/src/components/ui/social-icons";
 import { brand } from "@/src/config/brand";
@@ -32,14 +33,14 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2 mb-5">
-              <div className="w-9 h-9 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center">
-                <span className="text-white font-bold text-sm font-serif">A</span>
-              </div>
-              <div>
-                <div className="font-serif font-bold text-white text-lg leading-none">ALEXIS</div>
-                <div className="text-[10px] text-[#EAF4FC] font-semibold tracking-widest leading-none">&amp; CO</div>
-              </div>
+            <Link href="/" className="inline-flex mb-5">
+              <Image
+                src="/alexisco/logo.png"
+                alt="Alexis & Co"
+                width={130}
+                height={44}
+                className="h-11 w-auto object-contain brightness-0 invert"
+              />
             </Link>
             <p className="text-[#93B8D8] text-sm leading-relaxed mb-6 max-w-xs">
               Professional cleaning services for homes, offices and commercial spaces — delivered with precision, reliability and care.
