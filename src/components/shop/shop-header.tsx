@@ -37,7 +37,7 @@ export function ShopHeader() {
           <img
             src="/alexisco/casalogo.png"
             alt="Casa Haven"
-            className="h-10 w-auto object-contain"
+            className="h-16 w-auto object-contain"
           />
         </Link>
 
