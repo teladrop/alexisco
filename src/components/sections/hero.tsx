@@ -108,22 +108,24 @@ export function Hero() {
             </Button>
           </motion.div>
 
-          {/* ── Accreditation icons — mobile only, no text, no boxes ── */}
+          {/* ── Accreditation badges — mobile only ── */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.45 }}
-            className="sm:hidden mt-8 w-full"
+            className="sm:hidden mt-7 w-full"
           >
-            <div className="h-px bg-[#D1E4F5] mb-5" />
-            <div className="flex items-center justify-center gap-6">
+            <div className="h-px bg-gradient-to-r from-transparent via-[#D1E4F5] to-transparent mb-5" />
+            <div className="grid grid-cols-2 gap-2.5">
               {accreditations.map(({ icon: Icon, label }) => (
                 <div
                   key={label}
-                  title={label}
-                  className="w-9 h-9 rounded-full bg-[#EAF4FC] flex items-center justify-center"
+                  className="flex items-center gap-2.5 bg-white border border-[#D1E4F5] rounded-xl px-3 py-2.5 shadow-sm"
                 >
-                  <Icon className="w-4 h-4 text-[#0878D1]" />
+                  <div className="w-7 h-7 rounded-lg bg-[#EAF4FC] flex items-center justify-center shrink-0">
+                    <Icon className="w-3.5 h-3.5 text-[#0878D1]" />
+                  </div>
+                  <span className="text-[11px] font-semibold text-[#14243D] leading-tight">{label}</span>
                 </div>
               ))}
             </div>
