@@ -116,16 +116,11 @@ export function Hero() {
             className="sm:hidden mt-7 w-full"
           >
             <div className="h-px bg-gradient-to-r from-transparent via-[#D1E4F5] to-transparent mb-5" />
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
               {accreditations.map(({ icon: Icon, label }) => (
-                <div
-                  key={label}
-                  className="flex items-center gap-2.5 bg-white border border-[#D1E4F5] rounded-xl px-3 py-2.5 shadow-sm"
-                >
-                  <div className="w-7 h-7 rounded-lg bg-[#EAF4FC] flex items-center justify-center shrink-0">
-                    <Icon className="w-3.5 h-3.5 text-[#0878D1]" />
-                  </div>
-                  <span className="text-[11px] font-semibold text-[#14243D] leading-tight">{label}</span>
+                <div key={label} className="flex items-center gap-1.5">
+                  <Icon className="w-3.5 h-3.5 text-[#0878D1] shrink-0" />
+                  <span className="text-[11px] font-semibold text-[#475569] tracking-wide">{label}</span>
                 </div>
               ))}
             </div>
