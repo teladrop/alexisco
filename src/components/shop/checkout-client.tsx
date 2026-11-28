@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -26,13 +26,68 @@ type FormData = z.infer<typeof schema>;
 
 const nigerianStates = ["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","FCT — Abuja","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara"];
 
+// Extend window to include MonnifySDK
+declare global {
+  interface Window {
+    MonnifySDK?: {
+      initialize: (options: MonnifyOptions) => void;
+    };
+  }
+}
+
+interface MonnifyOptions {
+  amount: number;
+  currency: string;
+  reference: string;
+  customerFullName: string;
+  customerEmail: string;
+  apiKey: string;
+  contractCode: string;
+  paymentDescription: string;
+  metadata?: Record<string, unknown>;
+  onLoadStart?: () => void;
+  onLoadComplete?: () => void;
+  onComplete: (response: MonnifyResponse) => void;
+  onClose: (data: { responseCode?: string }) => void;
+}
+
+interface MonnifyResponse {
+  paymentReference: string;         // the transaction reference
+  transactionReference: string;     // Monnify's own reference
+  paymentStatus: "PAID" | "PENDING" | "FAILED" | "OVERPAID" | "PARTIALLY_PAID";
+  amountPaid: number;
+}
+
+function loadMonnifyScript(): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (window.MonnifySDK) { resolve(); return; }
+    const existing = document.getElementById("monnify-sdk");
+    if (existing) { existing.addEventListener("load", () => resolve()); return; }
+    const script = document.createElement("script");
+    script.id = "monnify-sdk";
+    script.src = "https://sdk.monnify.com/plugin/monnify.js";
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error("Failed to load Monnify SDK"));
+    document.body.appendChild(script);
+  });
+}
+
 export function CheckoutClient() {
   const { items, total, clearCart } = useCartStore();
   const [loading, setLoading] = useState(false);
+  const [sdkReady, setSdkReady] = useState(false);
   const router = useRouter();
-  const cartTotal = total();
-  const delivery  = cartTotal > 50000 ? 0 : 2500;
+  const cartTotal  = total();
+  const delivery   = cartTotal > 50000 ? 0 : 2500;
   const grandTotal = cartTotal + delivery;
+
+  // Pre-load the SDK as soon as the checkout page mounts
+  useEffect(() => {
+    loadMonnifyScript()
+      .then(() => setSdkReady(true))
+      .catch((err) => console.error("[Monnify] SDK load error:", err));
+  }, []);
 
   const { register, handleSubmit, formState: { errors } } = useForm<FormData>({ resolver: zodResolver(schema) });
 
@@ -41,35 +96,66 @@ export function CheckoutClient() {
     setLoading(true);
 
     try {
-      // Dynamically load Paystack inline
-      const { default: PaystackPop } = await import("@paystack/inline-js");
-      const handler = new PaystackPop();
+      // Ensure SDK is loaded
+      if (!window.MonnifySDK) {
+        await loadMonnifyScript();
+      }
+      if (!window.MonnifySDK) {
+        throw new Error("Monnify SDK unavailable");
+      }
 
-      handler.newTransaction({
-        key: process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY ?? "pk_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-        email: data.email,
-        amount: grandTotal * 100, // Paystack uses kobo
-        currency: "NGN",
+      // Unique reference per transaction
+      const reference = `ALEXIS-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+
+      window.MonnifySDK.initialize({
+        amount:             grandTotal,
+        currency:           "NGN",
+        reference,
+        customerFullName:   `${data.firstName} ${data.lastName}`,
+        customerEmail:      data.email,
+        apiKey:             process.env.NEXT_PUBLIC_MONNIFY_API_KEY ?? "",
+        contractCode:       process.env.NEXT_PUBLIC_MONNIFY_CONTRACT_CODE ?? "",
+        paymentDescription: `Order from Alexis & Co`,
         metadata: {
-          custom_fields: [
-            { display_name: "Customer Name",    variable_name: "customer_name",    value: `${data.firstName} ${data.lastName}` },
-            { display_name: "Phone",            variable_name: "phone",             value: data.phone },
-            { display_name: "Delivery Address", variable_name: "delivery_address",  value: `${data.address}, ${data.city}, ${data.state}` },
-          ],
+          phone:    data.phone,
+          address:  data.address,
+          city:     data.city,
+          state:    data.state,
         },
-        onSuccess: async (transaction: { reference: string }) => {
+
+        onComplete: async (response) => {
+          if (response.paymentStatus !== "PAID") {
+            toast.error("Payment was not completed. Please try again.");
+            setLoading(false);
+            return;
+          }
+
           try {
             await fetch("/api/shop/verify-payment", {
-              method: "POST",
+              method:  "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ reference: transaction.reference, orderData: data, items, total: grandTotal }),
+              body:    JSON.stringify({
+                transactionReference: response.transactionReference,
+                paymentReference:     response.paymentReference,
+                orderData:            data,
+                items,
+                total:                grandTotal,
+              }),
             });
-          } catch { /* verification failure — log server-side */ }
+          } catch (err) {
+            console.error("[checkout] Verification request failed:", err);
+          }
 
           clearCart();
-          router.push(`/shop/order-success?ref=${transaction.reference}`);
+          router.push(`/shop/order-success?ref=${response.paymentReference}`);
         },
-        onCancel: () => { setLoading(false); toast("Payment cancelled."); },
+
+        onClose: (closeData) => {
+          if (closeData?.responseCode !== "PAID") {
+            setLoading(false);
+            toast("Payment cancelled.");
+          }
+        },
       });
     } catch (err) {
       console.error(err);
@@ -177,12 +263,12 @@ export function CheckoutClient() {
                 style={{ color: "#ffffff" }}
                 className="w-full flex items-center justify-center gap-2 py-4 bg-stone-900 font-bold rounded-xl hover:bg-stone-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed text-base"
               >
-                {loading ? <><Loader2 className="w-5 h-5 animate-spin" /> Processing...</> : <>Pay {formatPrice(grandTotal)} via Card</>}
+                {loading ? <><Loader2 className="w-5 h-5 animate-spin" /> Processing...</> : <>Pay {formatPrice(grandTotal)}</>}
               </button>
 
               <div className="flex items-center justify-center gap-2 text-xs text-stone-400">
                 <ShieldCheck className="w-4 h-4" />
-                <span>Secured by Paystack — 256-bit SSL</span>
+                <span>Secured by Monnify — 256-bit SSL</span>
               </div>
             </div>
           </div>

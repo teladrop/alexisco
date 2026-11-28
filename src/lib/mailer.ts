@@ -99,7 +99,7 @@ export interface OrderConfirmedData {
   firstName:   string;
   email:       string;
   orderRef:    string;
-  paystackRef: string;
+  paymentRef:  string;
   items:       { name: string; quantity: number; price: number; variants?: Record<string, string> }[];
   subtotal:    number;
   deliveryFee: number;
