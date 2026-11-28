@@ -37,7 +37,7 @@ export function Footer() {
               <img
                 src="/alexisco/logo.png"
                 alt="Alexis & Co"
-                className="h-11 w-auto object-contain rounded-lg bg-white px-2 py-1"
+                className="h-11 w-auto object-contain"
               />
             </Link>
             <p className="text-[#93B8D8] text-sm leading-relaxed mb-6 max-w-xs">
