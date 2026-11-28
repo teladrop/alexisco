@@ -7,14 +7,13 @@ export function ShopFooter() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div className="lg:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
-                <span className="font-bold text-white text-sm font-serif">C</span>
-              </div>
-              <div>
-                <div className="font-serif font-bold text-white text-base leading-none">CASA HAVEN</div>
-                <div className="text-[9px] text-stone-400 tracking-widest leading-none uppercase">Premium Home Store</div>
-              </div>
+            <div className="mb-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/alexisco/casalogo.png"
+                alt="Casa Haven"
+                className="h-12 w-auto object-contain brightness-0 invert"
+              />
             </div>
             <p className="text-stone-400 text-sm leading-relaxed mb-5">
               Curated home essentials for a more comfortable, beautiful and organised life.
@@ -54,7 +53,7 @@ export function ShopFooter() {
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-2">
           <p className="text-stone-500 text-xs">© 2025 Casa Haven. All rights reserved.</p>
-          <p className="text-stone-500 text-xs">Payments secured by Paystack</p>
+          <p className="text-stone-500 text-xs">Payments secured by Monnify</p>
         </div>
       </div>
     </footer>

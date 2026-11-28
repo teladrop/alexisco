@@ -32,14 +32,13 @@ export function ShopHeader() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex h-16 items-center justify-between gap-4">
 
         {/* Logo */}
-        <Link href="/shop" className="flex items-center gap-2 shrink-0">
-          <div className="w-8 h-8 rounded-lg bg-stone-900 flex items-center justify-center">
-            <span className="text-white font-bold text-sm font-serif">C</span>
-          </div>
-          <div>
-            <div className="font-serif font-bold text-stone-900 text-base leading-none">CASA HAVEN</div>
-            <div className="text-[9px] text-stone-500 tracking-[0.18em] leading-none uppercase">Premium Home Store</div>
-          </div>
+        <Link href="/shop" className="flex items-center shrink-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/alexisco/casalogo.png"
+            alt="Casa Haven"
+            className="h-10 w-auto object-contain"
+          />
         </Link>
 
         {/* Desktop nav */}
