@@ -42,10 +42,11 @@ export function Header() {
           <Image
             src="/alexisco/logo.png"
             alt="Alexis & Co"
-            width={140}
-            height={48}
+            width={2086}
+            height={754}
             className="h-10 sm:h-12 w-auto object-contain"
             priority
+            unoptimized
           />
         </Link>
 
@@ -120,9 +121,10 @@ export function Header() {
                   <Image
                     src="/alexisco/logo.png"
                     alt="Alexis & Co"
-                    width={120}
-                    height={40}
+                    width={2086}
+                    height={754}
                     className="h-9 w-auto object-contain"
+                    unoptimized
                   />
                 </Link>
               </SheetTitle>

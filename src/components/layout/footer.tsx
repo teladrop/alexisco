@@ -37,9 +37,10 @@ export function Footer() {
               <Image
                 src="/alexisco/logo.png"
                 alt="Alexis & Co"
-                width={130}
-                height={44}
+                width={2086}
+                height={754}
                 className="h-11 w-auto object-contain brightness-0 invert"
+                unoptimized
               />
             </Link>
             <p className="text-[#93B8D8] text-sm leading-relaxed mb-6 max-w-xs">
