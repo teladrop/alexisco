@@ -29,7 +29,7 @@ export function ShopHeader() {
       "fixed top-0 inset-x-0 z-50 transition-all duration-300",
       scrolled ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-stone-200" : "bg-white/90 backdrop-blur-sm"
     )}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex h-16 items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex h-20 items-center justify-between gap-4">
 
         {/* Logo */}
         <Link href="/shop" className="flex items-center shrink-0">
@@ -37,7 +37,7 @@ export function ShopHeader() {
           <img
             src="/alexisco/casalogo.png"
             alt="Casa Haven"
-            className="h-16 w-auto object-contain"
+            className="w-40 sm:w-48 h-auto object-contain"
           />
         </Link>
 
