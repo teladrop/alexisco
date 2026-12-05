@@ -64,7 +64,8 @@ export async function POST(req: NextRequest) {
       !verifyRes.ok ||
       verifyData.status !== "success" ||
       verifyData.data?.status !== "successful" ||
-      verifyData.data?.tx_ref !== tx_ref
+      verifyData.data?.tx_ref !== tx_ref ||
+      verifyData.data?.amount !== total         // guard against amount tampering
     ) {
       console.warn("[Flutterwave] Verification failed:", verifyData.message);
       return NextResponse.json({ success: false, message: "Payment verification failed." }, { status: 400 });

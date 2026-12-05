@@ -51,7 +51,8 @@ interface FlutterwaveOptions {
   };
   meta?: Record<string, unknown>;
   callback:     (response: FlutterwaveResponse) => void;
-  onclose:      () => void;
+  // isPaymentCancelled is true when the modal closes without a completed payment
+  onclose:      (isPaymentCancelled: boolean) => void;
 }
 
 interface FlutterwaveResponse {
@@ -159,9 +160,12 @@ export function CheckoutClient() {
           router.push(`/shop/order-success?ref=${response.tx_ref}`);
         },
 
-        onclose: () => {
+        onclose: (isPaymentCancelled: boolean) => {
           setLoading(false);
-          toast("Payment cancelled.");
+          // Only show cancellation toast if the payment was not completed
+          if (isPaymentCancelled) {
+            toast("Payment cancelled.");
+          }
         },
       });
     } catch (err) {
