@@ -34,10 +34,11 @@ declare global {
 }
 
 interface FlutterwaveOptions {
-  public_key:   string;
-  tx_ref:       string;
-  amount:       number;
-  currency:     string;
+  public_key:      string;
+  tx_ref:          string;
+  amount:          number;
+  currency:        string;
+  payload_hash?:   string;
   payment_options?: string;
   customer: {
     email:        string;
@@ -111,12 +112,26 @@ export function CheckoutClient() {
       // Unique reference per transaction
       const tx_ref = `ALEXIS-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
 
+      // Fetch payload_hash from server (keeps encryption key off the browser)
+      const hashRes = await fetch("/api/shop/flw-hash", {
+        method:  "POST",
+        headers: { "Content-Type": "application/json" },
+        body:    JSON.stringify({
+          amount:         grandTotal,
+          currency:       "NGN",
+          customer_email: data.email,
+          tx_ref,
+        }),
+      });
+      const { payload_hash } = await hashRes.json() as { payload_hash: string };
+
       window.FlutterwaveCheckout({
         public_key:      process.env.NEXT_PUBLIC_FLW_PUBLIC_KEY ?? "",
         tx_ref,
         amount:          grandTotal,
         currency:        "NGN",
         payment_options: "card,banktransfer,ussd",
+        payload_hash,
         customer: {
           email:        data.email,
           phone_number: data.phone,
