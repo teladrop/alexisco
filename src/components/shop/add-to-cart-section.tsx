@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ShoppingBag, Minus, Plus, Check } from "lucide-react";
+import { ShoppingBag, Minus, Plus, Check, Zap } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import type { Product, ProductVariant } from "@/src/data/shop/types";
 import { formatPrice } from "@/src/data/shop/products";
@@ -43,55 +43,38 @@ function isColourGroup(label: string): boolean {
   return /colou?r/i.test(label);
 }
 
-// ── Normalise variants ────────────────────────────────────────────────────────
-// Handles the bad data shape where each colour was saved as its own group.
-// Merges all groups with the same label, deduplicates options by hex+label,
-// and assigns a stable unique key to every option.
 interface NormOption extends ProductVariant { _key: string }
 interface NormVariant { label: string; options: NormOption[] }
 
 function normalise(raw: Product["variants"]): NormVariant[] {
-  // 1. Merge groups with the same label
   const map = new Map<string, ProductVariant[]>();
   for (const v of raw ?? []) {
     if (!map.has(v.label)) map.set(v.label, []);
     map.get(v.label)!.push(...v.options);
   }
-
   return Array.from(map.entries()).map(([label, options]) => {
-    // 2. Deduplicate by hex+label (remove exact duplicates)
     const seen = new Set<string>();
     const deduped: NormOption[] = [];
     options.forEach((o, i) => {
       const sig = `${o.hex ?? ""}_${o.label}`;
-      if (!seen.has(sig)) {
-        seen.add(sig);
-        deduped.push({ ...o, _key: `${label}-${i}-${sig}` });
-      }
+      if (!seen.has(sig)) { seen.add(sig); deduped.push({ ...o, _key: `${label}-${i}-${sig}` }); }
     });
     return { label, options: deduped };
   });
 }
 
-// ── Component ─────────────────────────────────────────────────────────────────
 export function AddToCartSection({ product }: { product: Product }) {
   const variants = useMemo(() => normalise(product.variants), [product.variants]);
-
-  // Selection keyed by variant label → selected option _key
   const [selected, setSelected] = useState<Record<string, string>>({});
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded]       = useState(false);
   const addItem = useCartStore((s) => s.addItem);
 
-  // Build human-readable selectedVariants for the cart (label → option label)
   function buildCartVariants(): Record<string, string> {
     const result: Record<string, string> = {};
     for (const v of variants) {
       const key = selected[v.label];
-      if (key) {
-        const opt = v.options.find(o => o._key === key);
-        if (opt) result[v.label] = opt.label;
-      }
+      if (key) { const opt = v.options.find(o => o._key === key); if (opt) result[v.label] = opt.label; }
     }
     return result;
   }
@@ -102,214 +85,183 @@ export function AddToCartSection({ product }: { product: Product }) {
     setTimeout(() => setAdded(false), 2000);
   }
 
-  const saving = product.comparePrice ? product.comparePrice - product.price : 0;
+  const saving  = product.comparePrice ? product.comparePrice - product.price : 0;
+  const savePct = product.comparePrice ? Math.round((saving / product.comparePrice) * 100) : 0;
+
+  // Compute max qty from selected variants
+  const stockLimits = variants
+    .map(v => { const key = selected[v.label]; const opt = v.options.find(o => o._key === key); return opt ? opt.stock : Infinity; })
+    .filter(s => s !== Infinity);
+  const maxQty      = stockLimits.length > 0 ? Math.min(...stockLimits) : Infinity;
+  const isOutOfStock = maxQty === 0;
+  const isLowStock   = maxQty !== Infinity && maxQty > 0 && maxQty <= 5;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
 
-      {/* Price */}
-      <div>
-        <div className="flex items-baseline gap-3">
-          <span className="font-bold text-stone-900 text-3xl">{formatPrice(product.price)}</span>
-          {product.comparePrice && (
+      {/* ── Price ── */}
+      <div className="flex items-end gap-3 flex-wrap">
+        <span className="font-bold text-stone-900 text-4xl leading-none">{formatPrice(product.price)}</span>
+        {product.comparePrice && (
+          <div className="flex items-center gap-2 pb-1">
             <span className="text-lg text-stone-400 line-through">{formatPrice(product.comparePrice)}</span>
-          )}
-        </div>
-        {saving > 0 && (
-          <p className="text-sm text-emerald-600 font-semibold mt-1">You save {formatPrice(saving)}</p>
+            <span className="text-xs font-bold bg-red-500 text-white px-2 py-0.5 rounded-full">{savePct}% OFF</span>
+          </div>
         )}
       </div>
+      {saving > 0 && (
+        <div className="flex items-center gap-1.5 -mt-2">
+          <Zap className="w-3.5 h-3.5 text-emerald-600" />
+          <p className="text-sm text-emerald-600 font-semibold">You save {formatPrice(saving)}</p>
+        </div>
+      )}
 
-      {/* Variants */}
-      {variants.map((variant) => {
-        const isColour = isColourGroup(variant.label);
-        const selKey   = selected[variant.label];
-        const selOpt   = variant.options.find(o => o._key === selKey);
+      {/* ── Low stock urgency ── */}
+      {isLowStock && (
+        <div className="flex items-center gap-2 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500" />
+          </span>
+          <span className="text-sm font-semibold text-amber-700">Only {maxQty} left in stock — order soon</span>
+        </div>
+      )}
 
-        return (
-          <div key={variant.label}>
-            {/* Header */}
-            <div className="flex items-center gap-2 mb-3 flex-wrap">
-              <p className="text-sm font-semibold text-stone-700">
-                {variant.label}
-              </p>
-              {selOpt && (() => {
-                const hex = getHex(selOpt, isColour);
-                return (
-                  <>
-                    <span
-                      className="text-sm font-semibold"
-                      style={{ color: hex ? (isLight(hex) ? "#374151" : hex) : "#6b7280" }}
-                    >
-                      — {selOpt.label}
-                    </span>
-                    <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
-                      selOpt.stock === 0
-                        ? "bg-red-50 text-red-600"
-                        : selOpt.stock <= 5
-                        ? "bg-amber-50 text-amber-700"
-                        : "bg-emerald-50 text-emerald-700"
-                    }`}>
-                      {selOpt.stock === 0 ? "Out of stock" : selOpt.stock <= 5 ? `Only ${selOpt.stock} left` : `${selOpt.stock} in stock`}
-                    </span>
-                  </>
-                );
-              })()}
-            </div>
+      {/* ── Variants ── */}
+      {variants.length > 0 && (
+        <div className="rounded-2xl border border-stone-100 bg-stone-50/60 divide-y divide-stone-100 overflow-hidden">
+          {variants.map((variant) => {
+            const isColour = isColourGroup(variant.label);
+            const selKey   = selected[variant.label];
+            const selOpt   = variant.options.find(o => o._key === selKey);
 
-            {/* Options — horizontal */}
-            <div className="flex flex-row flex-wrap gap-3">
-              {variant.options.map((opt) => {
-                const isSelected = opt._key === selKey;
-                const hex        = getHex(opt, isColour);
-                const outOfStock = opt.stock === 0;
+            return (
+              <div key={variant.label} className="px-4 py-4">
+                {/* Label row */}
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-sm font-bold text-stone-800 uppercase tracking-wide">{variant.label}</span>
+                  {selOpt && (
+                    <span className="text-sm font-semibold text-stone-600">{selOpt.label}</span>
+                  )}
+                </div>
 
-                if (hex) {
-                  const light = isLight(hex);
-                  return (
-                    <button
-                      key={opt._key}
-                      type="button"
-                      disabled={outOfStock}
-                      onClick={() =>
-                        setSelected(s => ({
-                          ...s,
-                          // clicking the already-selected one deselects it
-                          [variant.label]: isSelected ? "" : opt._key,
-                        }))
-                      }
-                      title={opt.label}
-                      className={`group flex flex-col items-center gap-1.5 focus-visible:outline-none ${outOfStock ? "opacity-40 cursor-not-allowed" : "cursor-pointer"}`}
-                    >
-                      <div
-                        className={`w-9 h-9 rounded-full border-2 transition-all relative ${
-                          isSelected
-                            ? light
-                              ? "border-stone-700 scale-110 shadow-md"
-                              : "border-stone-900 scale-110 shadow-md"
-                            : light
-                              ? "border-stone-300 hover:border-stone-500"
-                              : "border-transparent hover:border-stone-400"
-                        } ${!outOfStock ? "group-hover:scale-105" : ""}`}
-                        style={{ backgroundColor: hex }}
-                      >
-                        {isSelected && (
-                          <span
-                            className="absolute inset-0 flex items-center justify-center rounded-full"
-                            style={{ color: light ? "#111" : "#fff" }}
+                {/* Options */}
+                <div className="flex flex-row flex-wrap gap-2.5">
+                  {variant.options.map((opt) => {
+                    const isSelected = opt._key === selKey;
+                    const hex        = getHex(opt, isColour);
+                    const outOfStock = opt.stock === 0;
+
+                    if (hex) {
+                      const light = isLight(hex);
+                      return (
+                        <button
+                          key={opt._key}
+                          type="button"
+                          disabled={outOfStock}
+                          onClick={() => setSelected(s => ({ ...s, [variant.label]: isSelected ? "" : opt._key }))}
+                          title={opt.label}
+                          className={`group relative focus-visible:outline-none ${outOfStock ? "opacity-40 cursor-not-allowed" : "cursor-pointer"}`}
+                        >
+                          <div
+                            className={`w-10 h-10 rounded-full transition-all duration-150 relative flex items-center justify-center ${
+                              isSelected
+                                ? "ring-2 ring-offset-2 ring-stone-800 scale-110 shadow-md"
+                                : "ring-1 ring-stone-300 hover:ring-stone-500 hover:scale-105"
+                            }`}
+                            style={{ backgroundColor: hex }}
                           >
-                            <Check className="w-4 h-4" strokeWidth={3} />
+                            {isSelected && (
+                              <Check className="w-4 h-4 drop-shadow" style={{ color: light ? "#111" : "#fff" }} strokeWidth={3} />
+                            )}
+                            {outOfStock && (
+                              <div className="absolute inset-0 flex items-center justify-center rounded-full overflow-hidden">
+                                <div className="w-full h-px bg-stone-500/70 rotate-45" />
+                              </div>
+                            )}
+                          </div>
+                          <span className="block text-center text-[10px] font-medium text-stone-500 mt-1 leading-none max-w-[40px] truncate">
+                            {opt.label}
                           </span>
-                        )}
-                        {outOfStock && (
-                          <span className="absolute inset-0 flex items-center justify-center rounded-full overflow-hidden">
-                            <div className="w-full h-px bg-stone-500 rotate-45" />
-                          </span>
-                        )}
-                      </div>
-                      <span
-                        className="text-[11px] font-medium leading-none"
-                        style={{ color: isLight(hex) ? "#374151" : hex }}
+                        </button>
+                      );
+                    }
+
+                    // Text / size pill
+                    return (
+                      <button
+                        key={opt._key}
+                        type="button"
+                        disabled={outOfStock}
+                        onClick={() => setSelected(s => ({ ...s, [variant.label]: isSelected ? "" : opt._key }))}
+                        className={`h-10 px-4 rounded-xl text-sm font-semibold border-2 transition-all duration-150 whitespace-nowrap focus-visible:outline-none ${
+                          outOfStock
+                            ? "border-stone-200 text-stone-300 cursor-not-allowed line-through"
+                            : isSelected
+                            ? "border-stone-900 bg-stone-900 text-white shadow-sm"
+                            : "border-stone-200 bg-white text-stone-700 hover:border-stone-400"
+                        }`}
                       >
                         {opt.label}
-                      </span>
-                    </button>
-                  );
-                }
+                      </button>
+                    );
+                  })}
+                </div>
 
-                // Text/size button
-                return (
-                  <button
-                    key={opt._key}
-                    type="button"
-                    disabled={outOfStock}
-                    onClick={() =>
-                      setSelected(s => ({
-                        ...s,
-                        [variant.label]: isSelected ? "" : opt._key,
-                      }))
-                    }
-                    className={`px-4 py-2 rounded-lg border text-sm font-medium transition-all whitespace-nowrap focus-visible:outline-none ${
-                      outOfStock
-                        ? "border-stone-200 cursor-not-allowed line-through opacity-40"
-                        : isSelected
-                        ? "border-stone-900 bg-stone-900 text-white"
-                        : "border-stone-200 text-stone-700 hover:border-stone-900"
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        );
-      })}
-
-      {/* Quantity */}
-      {(() => {
-        // Find the lowest stock across all selected variants
-        const stockLimits = variants
-          .map(v => {
-            const key = selected[v.label];
-            const opt = v.options.find(o => o._key === key);
-            return opt ? opt.stock : Infinity;
-          })
-          .filter(s => s !== Infinity);
-        const maxQty = stockLimits.length > 0 ? Math.min(...stockLimits) : Infinity;
-        const isOutOfStock = maxQty === 0;
-
-        return (
-          <div>
-            <p className="text-sm font-semibold text-stone-700 mb-2.5">Quantity</p>
-            <div className="flex items-center gap-3">
-              <div className="flex items-center border border-stone-200 rounded-xl overflow-hidden">
-                <button type="button" onClick={() => setQuantity(Math.max(1, quantity - 1))} className="px-4 py-3 text-stone-500 hover:bg-stone-50 transition-colors">
-                  <Minus className="w-4 h-4" />
-                </button>
-                <span className="px-5 py-3 font-bold text-stone-900 text-base min-w-[3rem] text-center border-x border-stone-200">{quantity}</span>
-                <button type="button" onClick={() => setQuantity(q => maxQty !== Infinity ? Math.min(q + 1, maxQty) : q + 1)} className="px-4 py-3 text-stone-500 hover:bg-stone-50 transition-colors">
-                  <Plus className="w-4 h-4" />
-                </button>
+                {/* Per-option stock badge */}
+                {selOpt && selOpt.stock > 0 && selOpt.stock <= 5 && (
+                  <p className="mt-2 text-xs font-semibold text-amber-600">Only {selOpt.stock} left in this option</p>
+                )}
               </div>
-              {isOutOfStock ? (
-                <span className="text-sm font-semibold text-red-500">Out of stock</span>
-              ) : maxQty !== Infinity ? (
-                <span className={`text-sm font-semibold ${maxQty <= 5 ? "text-amber-600" : "text-emerald-600"}`}>
-                  {maxQty <= 5 ? `Only ${maxQty} left` : `${maxQty} in stock`}
-                </span>
-              ) : (
-                <span className="text-sm text-stone-500">{product.inStock ? "In stock" : "Out of stock"}</span>
-              )}
-            </div>
-          </div>
-        );
-      })()}
-
-      {/* Add to Cart */}
-      <motion.button
-        whileTap={{ scale: 0.98 }}
-        onClick={handleAdd}
-        disabled={!product.inStock}
-        className="w-full flex items-center justify-center gap-2 py-4 px-8 bg-stone-900 font-bold rounded-xl hover:bg-stone-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed text-base"
-        style={{ color: "#ffffff" }}
-      >
-        <AnimatePresence mode="wait">
-          {added ? (
-            <motion.span key="added" initial={{ opacity:0, y:8 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0 }} className="flex items-center gap-2">
-              <Check className="w-5 h-5" /> Added to Cart
-            </motion.span>
-          ) : (
-            <motion.span key="add" initial={{ opacity:0, y:-8 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0 }} className="flex items-center gap-2">
-              <ShoppingBag className="w-5 h-5" /> Add to Cart
-            </motion.span>
-          )}
-        </AnimatePresence>
-      </motion.button>
-
-      {quantity > 1 && (
-        <p className="text-sm text-stone-500">Subtotal: <strong className="text-stone-900">{formatPrice(product.price * quantity)}</strong></p>
+            );
+          })}
+        </div>
       )}
+
+      {/* ── Quantity + CTA row ── */}
+      <div className="flex items-stretch gap-3">
+        {/* Qty stepper */}
+        <div className="flex items-center rounded-xl border-2 border-stone-200 overflow-hidden shrink-0">
+          <button
+            type="button"
+            onClick={() => setQuantity(Math.max(1, quantity - 1))}
+            className="w-11 flex items-center justify-center text-stone-500 hover:bg-stone-100 hover:text-stone-900 transition-colors h-full"
+          >
+            <Minus className="w-4 h-4" />
+          </button>
+          <span className="w-10 text-center font-bold text-stone-900 text-base">{quantity}</span>
+          <button
+            type="button"
+            onClick={() => setQuantity(q => maxQty !== Infinity ? Math.min(q + 1, maxQty) : q + 1)}
+            className="w-11 flex items-center justify-center text-stone-500 hover:bg-stone-100 hover:text-stone-900 transition-colors h-full"
+          >
+            <Plus className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Add to cart */}
+        <motion.button
+          whileTap={{ scale: 0.98 }}
+          onClick={handleAdd}
+          disabled={!product.inStock || isOutOfStock}
+          className="flex-1 flex items-center justify-center gap-2 py-3.5 bg-stone-900 font-bold rounded-xl hover:bg-stone-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed text-base"
+          style={{ color: "#ffffff" }}
+        >
+          <AnimatePresence mode="wait">
+            {added ? (
+              <motion.span key="added" initial={{ opacity:0, y:8 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0 }} className="flex items-center gap-2">
+                <Check className="w-5 h-5" /> Added to Cart
+              </motion.span>
+            ) : (
+              <motion.span key="add" initial={{ opacity:0, y:-8 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0 }} className="flex items-center gap-2">
+                <ShoppingBag className="w-5 h-5" />
+                {isOutOfStock ? "Out of Stock" : `Add to Cart${quantity > 1 ? ` — ${formatPrice(product.price * quantity)}` : ""}`}
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </motion.button>
+      </div>
+
     </div>
   );
 }
