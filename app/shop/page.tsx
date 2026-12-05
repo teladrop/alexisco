@@ -186,19 +186,21 @@ export default async function ShopHomePage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
-              {name:"Adaeze O.",location:"Lagos",product:"Moroccan Berber Rug",rating:5,review:"Absolutely stunning rug. The quality far exceeded my expectations — the colours are rich, the pile is thick, and it has completely transformed my living room.",initials:"AO"},
-              {name:"Emeka T.",location:"Abuja",product:"Memory Foam Neck Pillow",rating:5,review:"I've tried many travel pillows but this one is genuinely different. The memory foam conforms perfectly to your neck and I actually slept on my last flight.",initials:"ET"},
-              {name:"Fatima B.",location:"Port Harcourt",product:"Ergonomic Lumbar Support",rating:5,review:"Working from home has been so much better since I got this. My lower back pain has reduced significantly within two weeks.",initials:"FB"},
-              {name:"Chidi A.",location:"Enugu",product:"Velvet Luxury Throw Cushion",rating:5,review:"Bought four of these in different colours and they look incredible on the sofa. The velvet is soft and premium. Highly recommend.",initials:"CA"},
-              {name:"Ngozi E.",location:"Ibadan",product:"Acupressure Massage Mat",rating:4,review:"After a week of daily use my back and shoulder tension has noticeably reduced. The carry bag is a nice touch. Would definitely buy again.",initials:"NE"},
-              {name:"Tunde M.",location:"Lagos",product:"Chunky Knit Throw Blanket",rating:5,review:"Exactly as pictured — gorgeous chunky knit, generous size, and so warm. Casa Haven is now my go-to for home accessories.",initials:"TM"},
-            ].map(({name,location,product,rating,review,initials})=>(
+              {name:"Adaeze O.",location:"Lagos",product:"Moroccan Berber Rug",rating:5,review:"Absolutely stunning rug. The quality far exceeded my expectations — the colours are rich, the pile is thick, and it has completely transformed my living room.",avatar:"https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=120&h=120&fit=crop&crop=face&q=80"},
+              {name:"Emeka T.",location:"Abuja",product:"Memory Foam Neck Pillow",rating:5,review:"I've tried many travel pillows but this one is genuinely different. The memory foam conforms perfectly to your neck and I actually slept on my last flight.",avatar:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120&h=120&fit=crop&crop=face&q=80"},
+              {name:"Fatima B.",location:"Port Harcourt",product:"Ergonomic Lumbar Support",rating:5,review:"Working from home has been so much better since I got this. My lower back pain has reduced significantly within two weeks.",avatar:"https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&h=120&fit=crop&crop=face&q=80"},
+              {name:"Chidi A.",location:"Enugu",product:"Velvet Luxury Throw Cushion",rating:5,review:"Bought four of these in different colours and they look incredible on the sofa. The velvet is soft and premium. Highly recommend.",avatar:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=face&q=80"},
+              {name:"Ngozi E.",location:"Ibadan",product:"Acupressure Massage Mat",rating:4,review:"After a week of daily use my back and shoulder tension has noticeably reduced. The carry bag is a nice touch. Would definitely buy again.",avatar:"https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=120&h=120&fit=crop&crop=face&q=80"},
+              {name:"Tunde M.",location:"Lagos",product:"Chunky Knit Throw Blanket",rating:5,review:"Exactly as pictured — gorgeous chunky knit, generous size, and so warm. Casa Haven is now my go-to for home accessories.",avatar:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face&q=80"},
+            ].map(({name,location,product,rating,review,avatar})=>(
               <div key={name} className="bg-stone-50 rounded-2xl p-6 border border-stone-100 flex flex-col">
                 <div className="flex gap-0.5 mb-4">{Array.from({length:5}).map((_,i)=><Star key={i} className={`w-4 h-4 ${i<rating?"text-amber-400 fill-amber-400":"text-stone-200 fill-stone-200"}`}/>)}</div>
                 <blockquote className="text-stone-700 text-sm leading-relaxed mb-5 flex-1 italic">&ldquo;{review}&rdquo;</blockquote>
                 <p className="text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-100 rounded-full px-3 py-1 w-fit mb-4">{product}</p>
                 <div className="flex items-center gap-3 pt-4 border-t border-stone-200">
-                  <div className="w-9 h-9 rounded-full bg-stone-200 flex items-center justify-center shrink-0"><span className="text-xs font-bold text-stone-600">{initials}</span></div>
+                  <div className="relative w-9 h-9 rounded-full overflow-hidden shrink-0 bg-stone-200">
+                    <Image src={avatar} alt={name} fill className="object-cover" sizes="36px" />
+                  </div>
                   <div><p className="text-sm font-semibold text-stone-900">{name}</p><p className="text-xs text-stone-500">{location} · Verified Purchase</p></div>
                 </div>
               </div>

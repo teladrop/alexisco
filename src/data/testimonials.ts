@@ -6,6 +6,7 @@ export interface Testimonial {
   rating: number;
   service: string;
   initials: string;
+  avatar: string;
 }
 
 // Sample testimonials — replace with verified customer reviews before publishing
@@ -19,6 +20,7 @@ export const testimonials: Testimonial[] = [
     rating: 5,
     service: "Residential Cleaning",
     initials: "SM",
+    avatar: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=120&h=120&fit=crop&crop=face&q=80",
   },
   {
     id: "2",
@@ -29,6 +31,7 @@ export const testimonials: Testimonial[] = [
     rating: 5,
     service: "Commercial Cleaning",
     initials: "JT",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face&q=80",
   },
   {
     id: "3",
@@ -39,6 +42,7 @@ export const testimonials: Testimonial[] = [
     rating: 5,
     service: "Residential Cleaning",
     initials: "PK",
+    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&h=120&fit=crop&crop=face&q=80",
   },
   {
     id: "4",
@@ -49,6 +53,7 @@ export const testimonials: Testimonial[] = [
     rating: 5,
     service: "Upholstery Cleaning",
     initials: "DO",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=face&q=80",
   },
   {
     id: "5",
@@ -59,6 +64,7 @@ export const testimonials: Testimonial[] = [
     rating: 5,
     service: "Laundry Services",
     initials: "EL",
+    avatar: "https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=120&h=120&fit=crop&crop=face&q=80",
   },
   {
     id: "6",
@@ -69,5 +75,6 @@ export const testimonials: Testimonial[] = [
     rating: 5,
     service: "Decluttering & Organisation",
     initials: "MA",
+    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120&h=120&fit=crop&crop=face&q=80",
   },
 ];

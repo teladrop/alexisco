@@ -336,8 +336,14 @@ export default function HomePage() {
                     </div>
                     <p className="text-[#64748B] text-sm leading-relaxed mb-5 italic">"{t.content}"</p>
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-[#EAF4FC] flex items-center justify-center shrink-0">
-                        <span className="text-xs font-bold text-[#0878D1]">{t.initials}</span>
+                      <div className="relative w-9 h-9 rounded-full overflow-hidden shrink-0 bg-[#EAF4FC]">
+                        <Image
+                          src={t.avatar}
+                          alt={t.name}
+                          fill
+                          className="object-cover"
+                          sizes="36px"
+                        />
                       </div>
                       <div>
                         <div className="font-semibold text-sm text-[#14243D]">{t.name}</div>
