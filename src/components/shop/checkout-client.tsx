@@ -130,7 +130,7 @@ export function CheckoutClient() {
         tx_ref,
         amount:          grandTotal,
         currency:        "NGN",
-        payment_options: "card,banktransfer,ussd",
+        payment_options: "card, banktransfer, ussd, account",
         payload_hash,
         customer: {
           email:        data.email,
