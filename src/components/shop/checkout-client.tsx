@@ -26,49 +26,55 @@ type FormData = z.infer<typeof schema>;
 
 const nigerianStates = ["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","FCT — Abuja","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara"];
 
-// Extend window to include MonnifySDK
+// Extend window to include FlutterwaveCheckout
 declare global {
   interface Window {
-    MonnifySDK?: {
-      initialize: (options: MonnifyOptions) => void;
-    };
+    FlutterwaveCheckout?: (options: FlutterwaveOptions) => void;
   }
 }
 
-interface MonnifyOptions {
-  amount: number;
-  currency: string;
-  reference: string;
-  customerFullName: string;
-  customerEmail: string;
-  apiKey: string;
-  contractCode: string;
-  paymentDescription: string;
-  metadata?: Record<string, unknown>;
-  onLoadStart?: () => void;
-  onLoadComplete?: () => void;
-  onComplete: (response: MonnifyResponse) => void;
-  onClose: (data: { responseCode?: string }) => void;
+interface FlutterwaveOptions {
+  public_key:   string;
+  tx_ref:       string;
+  amount:       number;
+  currency:     string;
+  payment_options?: string;
+  customer: {
+    email:        string;
+    phone_number: string;
+    name:         string;
+  };
+  customizations?: {
+    title?:       string;
+    description?: string;
+    logo?:        string;
+  };
+  meta?: Record<string, unknown>;
+  callback:     (response: FlutterwaveResponse) => void;
+  onclose:      () => void;
 }
 
-interface MonnifyResponse {
-  paymentReference: string;         // the transaction reference
-  transactionReference: string;     // Monnify's own reference
-  paymentStatus: "PAID" | "PENDING" | "FAILED" | "OVERPAID" | "PARTIALLY_PAID";
-  amountPaid: number;
+interface FlutterwaveResponse {
+  transaction_id:  number;
+  tx_ref:          string;
+  flw_ref:         string;
+  status:          "successful" | "pending" | "failed";
+  amount:          number;
+  currency:        string;
+  charge_response_code: string;
 }
 
-function loadMonnifyScript(): Promise<void> {
+function loadFlutterwaveScript(): Promise<void> {
   return new Promise((resolve, reject) => {
-    if (window.MonnifySDK) { resolve(); return; }
-    const existing = document.getElementById("monnify-sdk");
+    if (window.FlutterwaveCheckout) { resolve(); return; }
+    const existing = document.getElementById("flutterwave-sdk");
     if (existing) { existing.addEventListener("load", () => resolve()); return; }
     const script = document.createElement("script");
-    script.id = "monnify-sdk";
-    script.src = "https://sdk.monnify.com/plugin/monnify.js";
+    script.id = "flutterwave-sdk";
+    script.src = "https://checkout.flutterwave.com/v3.js";
     script.async = true;
     script.onload = () => resolve();
-    script.onerror = () => reject(new Error("Failed to load Monnify SDK"));
+    script.onerror = () => reject(new Error("Failed to load Flutterwave SDK"));
     document.body.appendChild(script);
   });
 }
@@ -76,7 +82,6 @@ function loadMonnifyScript(): Promise<void> {
 export function CheckoutClient() {
   const { items, total, clearCart } = useCartStore();
   const [loading, setLoading] = useState(false);
-  const [sdkReady, setSdkReady] = useState(false);
   const router = useRouter();
   const cartTotal  = total();
   const delivery   = cartTotal > 50000 ? 0 : 2500;
@@ -84,9 +89,8 @@ export function CheckoutClient() {
 
   // Pre-load the SDK as soon as the checkout page mounts
   useEffect(() => {
-    loadMonnifyScript()
-      .then(() => setSdkReady(true))
-      .catch((err) => console.error("[Monnify] SDK load error:", err));
+    loadFlutterwaveScript()
+      .catch((err) => console.error("[Flutterwave] SDK load error:", err));
   }, []);
 
   const { register, handleSubmit, formState: { errors } } = useForm<FormData>({ resolver: zodResolver(schema) });
@@ -97,34 +101,39 @@ export function CheckoutClient() {
 
     try {
       // Ensure SDK is loaded
-      if (!window.MonnifySDK) {
-        await loadMonnifyScript();
-      }
-      if (!window.MonnifySDK) {
-        throw new Error("Monnify SDK unavailable");
+      await loadFlutterwaveScript();
+
+      if (!window.FlutterwaveCheckout) {
+        throw new Error("Flutterwave SDK unavailable");
       }
 
       // Unique reference per transaction
-      const reference = `ALEXIS-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+      const tx_ref = `ALEXIS-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
 
-      window.MonnifySDK.initialize({
-        amount:             grandTotal,
-        currency:           "NGN",
-        reference,
-        customerFullName:   `${data.firstName} ${data.lastName}`,
-        customerEmail:      data.email,
-        apiKey:             process.env.NEXT_PUBLIC_MONNIFY_API_KEY ?? "",
-        contractCode:       process.env.NEXT_PUBLIC_MONNIFY_CONTRACT_CODE ?? "",
-        paymentDescription: `Order from Alexis & Co`,
-        metadata: {
-          phone:    data.phone,
-          address:  data.address,
-          city:     data.city,
-          state:    data.state,
+      window.FlutterwaveCheckout({
+        public_key:      process.env.NEXT_PUBLIC_FLW_PUBLIC_KEY ?? "",
+        tx_ref,
+        amount:          grandTotal,
+        currency:        "NGN",
+        payment_options: "card,banktransfer,ussd",
+        customer: {
+          email:        data.email,
+          phone_number: data.phone,
+          name:         `${data.firstName} ${data.lastName}`,
+        },
+        customizations: {
+          title:       "Alexis & Co",
+          description: "Order from Alexis & Co",
+          logo:        "/alexisco/logo.png",
+        },
+        meta: {
+          address: data.address,
+          city:    data.city,
+          state:   data.state,
         },
 
-        onComplete: async (response) => {
-          if (response.paymentStatus !== "PAID") {
+        callback: async (response) => {
+          if (response.status !== "successful") {
             toast.error("Payment was not completed. Please try again.");
             setLoading(false);
             return;
@@ -135,11 +144,11 @@ export function CheckoutClient() {
               method:  "POST",
               headers: { "Content-Type": "application/json" },
               body:    JSON.stringify({
-                transactionReference: response.transactionReference,
-                paymentReference:     response.paymentReference,
-                orderData:            data,
+                transaction_id: response.transaction_id,
+                tx_ref:         response.tx_ref,
+                orderData:      data,
                 items,
-                total:                grandTotal,
+                total:          grandTotal,
               }),
             });
           } catch (err) {
@@ -147,14 +156,12 @@ export function CheckoutClient() {
           }
 
           clearCart();
-          router.push(`/shop/order-success?ref=${response.paymentReference}`);
+          router.push(`/shop/order-success?ref=${response.tx_ref}`);
         },
 
-        onClose: (closeData) => {
-          if (closeData?.responseCode !== "PAID") {
-            setLoading(false);
-            toast("Payment cancelled.");
-          }
+        onclose: () => {
+          setLoading(false);
+          toast("Payment cancelled.");
         },
       });
     } catch (err) {
@@ -268,7 +275,7 @@ export function CheckoutClient() {
 
               <div className="flex items-center justify-center gap-2 text-xs text-stone-400">
                 <ShieldCheck className="w-4 h-4" />
-                <span>Secured by Monnify — 256-bit SSL</span>
+                <span>Secured by Flutterwave — 256-bit SSL</span>
               </div>
             </div>
           </div>

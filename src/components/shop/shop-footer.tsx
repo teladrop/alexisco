@@ -42,7 +42,7 @@ export function ShopFooter() {
           <div>
             <h3 className="font-semibold text-white text-sm uppercase tracking-wide mb-4">Info</h3>
             <ul className="space-y-2.5">
-              <li><span className="text-stone-400 text-sm">Secure checkout via Paystack</span></li>
+              <li><span className="text-stone-400 text-sm">Secure checkout via Flutterwave</span></li>
               <li><span className="text-stone-400 text-sm">Nigeria-wide delivery</span></li>
               <li><Link href="/privacy-policy" className="text-stone-400 text-sm hover:text-white transition-colors">Privacy Policy</Link></li>
               <li><Link href="/terms-and-conditions" className="text-stone-400 text-sm hover:text-white transition-colors">Terms & Conditions</Link></li>
@@ -53,7 +53,7 @@ export function ShopFooter() {
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-2">
           <p className="text-stone-500 text-xs">© 2025 Casa Haven. All rights reserved.</p>
-          <p className="text-stone-500 text-xs">Payments secured by Monnify</p>
+          <p className="text-stone-500 text-xs">Payments secured by Flutterwave</p>
         </div>
       </div>
     </footer>
