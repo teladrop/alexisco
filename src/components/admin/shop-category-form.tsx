@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/src/lib/supabase/client";
 import { toast } from "sonner";
 import { AdminField, adminInput, adminTextarea, SaveButton } from "./admin-ui";
 
@@ -19,11 +18,16 @@ export function ShopCategoryForm() {
     e.preventDefault();
     if (!name.trim()) { toast.error("Name is required."); return; }
     setLoading(true);
-    const sb = createClient();
-    const { error } = await (sb.from("shop_categories" as never) as ReturnType<typeof sb.from>)
-      .insert({ name, slug, description, image_url: imageUrl || null } as never);
+
+    const res = await fetch("/api/admin/shop-categories", {
+      method:  "POST",
+      headers: { "Content-Type": "application/json" },
+      body:    JSON.stringify({ name, slug, description, image_url: imageUrl || null }),
+    });
+    const json = await res.json() as { error?: string };
+
     setLoading(false);
-    if (error) { toast.error("Failed: " + (error as { message: string }).message); return; }
+    if (!res.ok) { toast.error("Failed: " + (json.error ?? "Unknown error")); return; }
     toast.success("Category created.");
     setName(""); setDescription(""); setImageUrl("");
     router.refresh();
