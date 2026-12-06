@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ArrowRight, Star, Truck, RotateCcw, ShieldCheck, Headphones } from "lucide-react";
 import { ProductCard } from "@/src/components/shop/product-card";
 import { AnimateIn, AnimateInChild } from "@/src/components/sections/animate-in";
+import { ShopHeroImages } from "@/src/components/shop/shop-hero-images";
 import { getDbFeaturedProducts, getDbNewProducts } from "@/src/lib/shop-db";
 import { categories } from "@/src/data/shop/categories";
 
@@ -31,32 +32,33 @@ export default async function ShopHomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative min-h-[88vh] flex items-center overflow-hidden bg-stone-900">
+      <section className="relative min-h-[72vh] flex items-center overflow-hidden bg-stone-900">
         <Image src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1600&q=85" alt="Casa Haven" fill className="object-cover opacity-30" priority sizes="100vw" />
-        {/* On desktop: gradient covers only the left two-thirds so the right side reveals the image */}
-        <div className="absolute inset-0 bg-gradient-to-r from-stone-900/95 via-stone-900/80 to-stone-900/20 hidden lg:block" />
-        {/* Mobile/tablet: full overlay as before */}
+        {/* Desktop gradient — lighter on right so image breathes through */}
+        <div className="absolute inset-0 bg-gradient-to-r from-stone-900/95 via-stone-900/75 to-stone-900/20 hidden lg:block" />
+        {/* Mobile gradient */}
         <div className="absolute inset-0 bg-gradient-to-r from-stone-900/90 via-stone-900/60 to-transparent lg:hidden" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          {/* Desktop: two-column layout */}
-          <div className="hidden lg:grid lg:grid-cols-2 lg:gap-16 lg:items-center lg:min-h-[88vh] lg:py-20">
 
-            {/* Left — copy */}
+          {/* ── Desktop layout ── */}
+          <div className="hidden lg:grid lg:grid-cols-[3fr_2fr] lg:gap-12 xl:gap-20 lg:items-center lg:min-h-[72vh] lg:py-16">
+
+            {/* Left — copy (wider col) */}
             <div>
               <AnimateIn>
-                <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-amber-400 mb-6">
+                <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-amber-400 mb-5">
                   <span className="w-6 h-px bg-amber-400 inline-block" />
                   Premium Home Store
                 </span>
               </AnimateIn>
               <AnimateIn delay={0.1}>
-                <h1 className="font-serif text-6xl xl:text-7xl font-bold text-white leading-[1.05] mb-6">
-                  Your Home,<br /><span className="text-amber-400">Beautifully<br />Lived.</span>
+                <h1 className="font-serif text-6xl xl:text-7xl font-bold text-white leading-[1.05] mb-5">
+                  Your Home,<br /><span className="text-amber-400">Beautifully Lived.</span>
                 </h1>
               </AnimateIn>
               <AnimateIn delay={0.2}>
-                <p className="text-stone-300 text-lg leading-relaxed mb-10 max-w-md">
+                <p className="text-stone-300 text-lg leading-relaxed mb-8 max-w-xl">
                   Discover curated home essentials — from ergonomic neck pillows and artisan rugs to comfort accessories designed for the way you live.
                 </p>
               </AnimateIn>
@@ -73,7 +75,7 @@ export default async function ShopHomePage() {
 
               {/* Social proof strip */}
               <AnimateIn delay={0.4}>
-                <div className="flex items-center gap-6 mt-12 pt-8 border-t border-white/10">
+                <div className="flex items-center gap-6 mt-10 pt-8 border-t border-white/10">
                   <div className="text-center">
                     <div className="font-serif text-2xl font-bold text-white">500+</div>
                     <div className="text-xs text-stone-400 mt-0.5">Happy Customers</div>
@@ -92,68 +94,13 @@ export default async function ShopHomePage() {
               </AnimateIn>
             </div>
 
-            {/* Right — floating product cards */}
-            <AnimateIn delay={0.2} className="relative flex flex-col items-end gap-4">
-              {/* Large card */}
-              <div className="relative w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-stone-800/60 backdrop-blur-sm">
-                <div className="relative aspect-[4/3]">
-                  <Image
-                    src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=85"
-                    alt="Luxury home accessories"
-                    fill
-                    className="object-cover"
-                    sizes="380px"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-stone-900/70 to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <p className="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1">Bestseller</p>
-                    <p className="text-white font-semibold text-sm">Luxury Throw Cushions</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Small card row */}
-              <div className="flex gap-4 w-full max-w-sm">
-                <div className="flex-1 relative rounded-2xl overflow-hidden shadow-xl border border-white/10 bg-stone-800/60 backdrop-blur-sm">
-                  <div className="relative aspect-square">
-                    <Image
-                      src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=300&q=85"
-                      alt="Home decor"
-                      fill
-                      className="object-cover"
-                      sizes="160px"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-stone-900/60 to-transparent" />
-                    <div className="absolute bottom-2.5 left-2.5 right-2.5">
-                      <p className="text-white font-semibold text-xs leading-tight">Artisan Rugs</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex-1 relative rounded-2xl overflow-hidden shadow-xl border border-white/10 bg-stone-800/60 backdrop-blur-sm">
-                  <div className="relative aspect-square">
-                    <Image
-                      src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=300&q=85"
-                      alt="Cozy bedroom"
-                      fill
-                      className="object-cover"
-                      sizes="160px"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-stone-900/60 to-transparent" />
-                    <div className="absolute bottom-2.5 left-2.5 right-2.5">
-                      <p className="text-white font-semibold text-xs leading-tight">Neck Pillows</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Free delivery badge */}
-              <div className="absolute -left-6 top-1/3 bg-amber-500 text-stone-900 font-bold text-xs px-4 py-2 rounded-full shadow-lg -rotate-12">
-                Free delivery over ₦50k
-              </div>
+            {/* Right — animated product cards */}
+            <AnimateIn delay={0.2}>
+              <ShopHeroImages />
             </AnimateIn>
           </div>
 
-          {/* Mobile/tablet — unchanged */}
+          {/* ── Mobile/tablet — unchanged ── */}
           <div className="lg:hidden max-w-2xl">
             <AnimateIn><span className="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-amber-400 mb-5">Premium Home Store</span></AnimateIn>
             <AnimateIn delay={0.1}>
@@ -179,8 +126,8 @@ export default async function ShopHomePage() {
           </div>
         </div>
 
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 opacity-50">
-          <div className="w-px h-10 bg-white/50 animate-pulse" />
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 opacity-50">
+          <div className="w-px h-8 bg-white/50 animate-pulse" />
         </div>
       </section>
 
