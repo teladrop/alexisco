@@ -95,7 +95,7 @@ export default async function ShopHomePage() {
           </div>
 
           {/* ── Mobile/tablet — unchanged ── */}
-          <div className="lg:hidden max-w-2xl pt-10">
+          <div className="lg:hidden max-w-2xl pt-16 pb-10">
             <AnimateIn delay={0.1}>
               <h1 className="font-serif text-4xl sm:text-5xl font-bold text-white leading-[1.1] mb-6">
                 Your Home,<br /><span className="text-amber-400">Beautifully Lived.</span>
@@ -119,20 +119,20 @@ export default async function ShopHomePage() {
 
             {/* Social proof strip — mobile */}
             <AnimateIn delay={0.4}>
-              <div className="flex items-center gap-5 mt-8 pt-6 border-t border-white/10">
-                <div className="text-center">
-                  <div className="font-serif text-xl font-bold text-white">500+</div>
-                  <div className="text-xs text-stone-400 mt-0.5">Happy Customers</div>
+              <div className="flex items-center justify-between mt-10 pt-6 border-t border-white/10">
+                <div className="flex-1 flex flex-col items-center gap-0.5">
+                  <div className="font-serif text-2xl font-bold text-white">500+</div>
+                  <div className="text-[11px] text-stone-400 text-center leading-tight">Happy Customers</div>
                 </div>
-                <div className="w-px h-8 bg-white/15 shrink-0" />
-                <div className="text-center">
-                  <div className="font-serif text-xl font-bold text-white">4.9★</div>
-                  <div className="text-xs text-stone-400 mt-0.5">Average Rating</div>
+                <div className="w-px h-10 bg-white/20 shrink-0" />
+                <div className="flex-1 flex flex-col items-center gap-0.5">
+                  <div className="font-serif text-2xl font-bold text-white">4.9★</div>
+                  <div className="text-[11px] text-stone-400 text-center leading-tight">Average Rating</div>
                 </div>
-                <div className="w-px h-8 bg-white/15 shrink-0" />
-                <div className="text-center">
-                  <div className="font-serif text-xl font-bold text-white">48h</div>
-                  <div className="text-xs text-stone-400 mt-0.5">Delivery</div>
+                <div className="w-px h-10 bg-white/20 shrink-0" />
+                <div className="flex-1 flex flex-col items-center gap-0.5">
+                  <div className="font-serif text-2xl font-bold text-white">48h</div>
+                  <div className="text-[11px] text-stone-400 text-center leading-tight">Delivery</div>
                 </div>
               </div>
             </AnimateIn>
