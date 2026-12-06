@@ -95,7 +95,7 @@ export default async function ShopHomePage() {
           </div>
 
           {/* ── Mobile/tablet — unchanged ── */}
-          <div className="lg:hidden max-w-2xl">
+          <div className="lg:hidden max-w-2xl pt-10">
             <AnimateIn delay={0.1}>
               <h1 className="font-serif text-4xl sm:text-5xl font-bold text-white leading-[1.1] mb-6">
                 Your Home,<br /><span className="text-amber-400">Beautifully Lived.</span>
