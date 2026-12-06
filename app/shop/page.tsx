@@ -116,6 +116,26 @@ export default async function ShopHomePage() {
                 </Link>
               </div>
             </AnimateIn>
+
+            {/* Social proof strip — mobile */}
+            <AnimateIn delay={0.4}>
+              <div className="flex items-center gap-5 mt-8 pt-6 border-t border-white/10">
+                <div className="text-center">
+                  <div className="font-serif text-xl font-bold text-white">500+</div>
+                  <div className="text-xs text-stone-400 mt-0.5">Happy Customers</div>
+                </div>
+                <div className="w-px h-8 bg-white/15 shrink-0" />
+                <div className="text-center">
+                  <div className="font-serif text-xl font-bold text-white">4.9★</div>
+                  <div className="text-xs text-stone-400 mt-0.5">Average Rating</div>
+                </div>
+                <div className="w-px h-8 bg-white/15 shrink-0" />
+                <div className="text-center">
+                  <div className="font-serif text-xl font-bold text-white">48h</div>
+                  <div className="text-xs text-stone-400 mt-0.5">Delivery</div>
+                </div>
+              </div>
+            </AnimateIn>
           </div>
         </div>
 
