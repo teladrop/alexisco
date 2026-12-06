@@ -125,7 +125,7 @@ export default async function ShopHomePage() {
       </section>
 
       {/* Perks */}
-      <section className="bg-white border-b border-stone-100">
+      <section className="hidden lg:block bg-white border-b border-stone-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Mobile: 2×2 card grid — Desktop: single row with dividers */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-stone-100 lg:divide-x lg:divide-stone-100 lg:gap-0 lg:bg-white">
