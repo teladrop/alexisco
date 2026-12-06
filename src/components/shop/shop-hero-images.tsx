@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, type Variants } from "motion/react";
 import { useEffect, useState } from "react";
 
 const slides = [
@@ -32,7 +32,7 @@ const slides = [
 ];
 
 // Shake keyframes: slide in from right → wobble → settle
-const cardVariants = {
+const cardVariants: Variants = {
   enter: {
     x: 120,
     rotate: 6,
@@ -40,13 +40,15 @@ const cardVariants = {
     scale: 0.92,
   },
   center: {
-    x: [120, -10, 6, -4, 2, 0],
-    rotate: [6, -3, 2, -1, 0.5, 0],
-    opacity: [0, 1, 1, 1, 1, 1],
-    scale: [0.92, 1.02, 0.99, 1.01, 1, 1],
+    x: 0,
+    rotate: 0,
+    opacity: 1,
+    scale: 1,
     transition: {
       duration: 0.7,
       ease: "easeOut",
+      x:       { type: "spring", stiffness: 300, damping: 18 },
+      rotate:  { type: "spring", stiffness: 260, damping: 14 },
     },
   },
   exit: {
