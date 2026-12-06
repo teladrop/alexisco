@@ -68,7 +68,6 @@ const EMPTY: ProductData = {
   price:"", compare_price:"", badge:"", images:[], variants:[],
   features:[], specs:[], in_stock:true, published:true, related_slugs:[],
 };
-};
 
 export function ProductForm({ initial, categories }: {
   initial?: Partial<ProductData> & { id?: string };
