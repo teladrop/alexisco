@@ -46,12 +46,6 @@ export default async function ShopHomePage() {
 
             {/* Left — copy (wider col) */}
             <div>
-              <AnimateIn>
-                <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-amber-400 mb-5">
-                  <span className="w-6 h-px bg-amber-400 inline-block" />
-                  Premium Home Store
-                </span>
-              </AnimateIn>
               <AnimateIn delay={0.1}>
                 <h1 className="font-serif text-6xl xl:text-7xl font-bold text-white leading-[1.05] mb-5">
                   Your Home,<br /><span className="text-amber-400">Beautifully Lived.</span>
@@ -102,7 +96,6 @@ export default async function ShopHomePage() {
 
           {/* ── Mobile/tablet — unchanged ── */}
           <div className="lg:hidden max-w-2xl">
-            <AnimateIn><span className="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-amber-400 mb-5">Premium Home Store</span></AnimateIn>
             <AnimateIn delay={0.1}>
               <h1 className="font-serif text-4xl sm:text-5xl font-bold text-white leading-[1.1] mb-6">
                 Your Home,<br /><span className="text-amber-400">Beautifully Lived.</span>
