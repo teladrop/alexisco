@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, BadgeCheck, Award, ThumbsUp, Shield } from "lucide-react";
+import { ArrowRight, Star, BadgeCheck, Award, ThumbsUp, Shield } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
 
 const trustBadges = [
