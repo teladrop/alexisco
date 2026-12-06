@@ -3,14 +3,14 @@
 import { motion } from "motion/react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Shield, Star, Clock, Leaf, BadgeCheck, Award, ThumbsUp } from "lucide-react";
+import { ArrowRight, BadgeCheck, Award, ThumbsUp, Shield } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
 
 const trustBadges = [
-  { icon: Shield, label: "Trusted & Professional" },
-  { icon: Star, label: "Exceptional Quality" },
-  { icon: Clock, label: "Always On Time" },
-  { icon: Leaf, label: "Eco-Friendly Products" },
+  { icon: BadgeCheck, label: "Fully Insured" },
+  { icon: Award,      label: "Professional Standards" },
+  { icon: ThumbsUp,   label: "5-Star Rated Service" },
+  { icon: Shield,     label: "Vetted & DBS Checked" },
 ];
 
 const accreditations = [
@@ -168,21 +168,29 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* ── Trust bar — tablet/desktop only ── */}
+      {/* ── Social proof bar ── */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.5 }}
-        className="hidden sm:block w-full bg-white border-t border-[#D1E4F5] mt-auto"
+        className="w-full bg-white border-t border-[#D1E4F5] mt-auto"
       >
         <div className="container-brand">
-          <div className="grid grid-cols-4 divide-x divide-[#D1E4F5]">
-            {trustBadges.map(({ icon: Icon, label }) => (
-              <div key={label} className="flex items-center justify-center gap-2 px-3 py-4">
-                <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#0878D1] shrink-0" />
-                <span className="text-xs sm:text-sm font-semibold text-[#14243D] text-center leading-tight">{label}</span>
-              </div>
-            ))}
+          <div className="flex items-center justify-between py-4">
+            <div className="flex-1 flex flex-col items-center gap-0.5">
+              <div className="font-serif text-2xl font-bold text-[#082C63]">500+</div>
+              <div className="text-[11px] text-[#64748B] text-center leading-tight">Happy Clients</div>
+            </div>
+            <div className="w-px h-10 bg-[#D1E4F5] shrink-0" />
+            <div className="flex-1 flex flex-col items-center gap-0.5">
+              <div className="font-serif text-2xl font-bold text-[#082C63]">4.9★</div>
+              <div className="text-[11px] text-[#64748B] text-center leading-tight">Average Rating</div>
+            </div>
+            <div className="w-px h-10 bg-[#D1E4F5] shrink-0" />
+            <div className="flex-1 flex flex-col items-center gap-0.5">
+              <div className="font-serif text-2xl font-bold text-[#082C63]">100%</div>
+              <div className="text-[11px] text-[#64748B] text-center leading-tight">Eco-Friendly Products</div>
+            </div>
           </div>
         </div>
       </motion.div>
