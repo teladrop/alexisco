@@ -3,22 +3,8 @@
 import { motion } from "motion/react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Star, BadgeCheck, Award, ThumbsUp, Shield } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
-
-const trustBadges = [
-  { icon: BadgeCheck, label: "Fully Insured" },
-  { icon: Award,      label: "Professional Standards" },
-  { icon: ThumbsUp,   label: "5-Star Rated Service" },
-  { icon: Shield,     label: "Vetted & DBS Checked" },
-];
-
-const accreditations = [
-  { icon: BadgeCheck, label: "Fully Insured" },
-  { icon: Award, label: "Professional Standards" },
-  { icon: ThumbsUp, label: "5-Star Rated Service" },
-  { icon: Shield, label: "Vetted & DBS Checked" },
-];
 
 export function Hero() {
   return (
@@ -109,25 +95,6 @@ export function Hero() {
           </motion.div>
 
           {/* ── Accreditation icons — mobile only ── */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.45 }}
-            className="sm:hidden mt-8 w-full"
-          >
-            <div className="h-px bg-[#D1E4F5] mb-5" />
-            <div className="flex items-center justify-center gap-6">
-              {accreditations.map(({ icon: Icon, label }) => (
-                <div
-                  key={label}
-                  title={label}
-                  className="w-9 h-9 rounded-full bg-[#EAF4FC] flex items-center justify-center"
-                >
-                  <Icon className="w-4 h-4 text-[#0878D1]" />
-                </div>
-              ))}
-            </div>
-          </motion.div>
         </div>
 
         {/* Right — desktop image only */}
