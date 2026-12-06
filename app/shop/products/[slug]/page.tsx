@@ -57,9 +57,15 @@ export default async function ProductPage({ params }: PageProps<"/shop/products/
         <AnimateIn delay={0.1}>
           <div>
             {product.badge && (
-              <span className={`inline-block text-xs font-bold px-3 py-1 rounded-full mb-4 ${product.badge === "Bestseller" ? "bg-amber-100 text-amber-700" : product.badge === "New" ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"}`}>
-                {product.badge}
-              </span>
+              <div className="flex flex-wrap gap-2 mb-4">
+                {product.badge.split(",").map((b) => b.trim()).filter(Boolean).map((b) => (
+                  <span key={b} className={`inline-block text-xs font-bold px-3 py-1 rounded-full ${
+                    b === "Bestseller" ? "bg-amber-100 text-amber-700"
+                    : b === "New"     ? "bg-emerald-100 text-emerald-700"
+                    :                   "bg-red-100 text-red-700"
+                  }`}>{b}</span>
+                ))}
+              </div>
             )}
             <h1 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mb-2 leading-tight">{product.name}</h1>
             <p className="text-stone-500 text-base mb-4">{product.tagline}</p>

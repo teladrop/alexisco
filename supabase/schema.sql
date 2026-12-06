@@ -114,7 +114,7 @@ create table if not exists shop_products (
   category_slug text          not null,
   price         numeric(12,2) not null,
   compare_price numeric(12,2),
-  badge         text          check (badge in ('Bestseller','New','Sale')),
+  badge         text,          -- comma-separated: e.g. 'Bestseller,New'
   images        jsonb         not null    default '[]',
   variants      jsonb                     default '[]',
   features      jsonb         not null    default '[]',
@@ -167,6 +167,12 @@ drop trigger if exists blog_posts_updated_at on blog_posts;
 create trigger blog_posts_updated_at
   before update on blog_posts
   for each row execute function update_updated_at();
+
+-- Drop the old single-value badge constraint (safe — do nothing if already gone)
+do $$ begin
+  alter table shop_products drop constraint if exists shop_products_badge_check;
+exception when others then null;
+end $$;
 
 -- ─── Row Level Security ───────────────────────────────────────────────────────
 alter table contact_enquiries        enable row level security;

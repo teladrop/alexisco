@@ -78,7 +78,7 @@ export async function getDbFeaturedProducts(): Promise<Product[]> {
   try {
     const sb = await getClient();
     const { data, error } = await (sb.from("shop_products" as never) as ReturnType<typeof sb.from>)
-      .select("*").eq("published", true).eq("badge", "Bestseller")
+      .select("*").eq("published", true).ilike("badge", "%Bestseller%")
       .order("created_at", { ascending: false }).limit(4);
     if (error || !data) return [];
     return (data as ShopProductRow[]).map(rowToProduct);

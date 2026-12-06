@@ -14,6 +14,25 @@ const badgeColour: Record<string, string> = {
   Sale:       "bg-red-600",
 };
 
+function BadgePills({ badge }: { badge?: string | null }) {
+  if (!badge) return null;
+  const badges = badge.split(",").map((b) => b.trim()).filter(Boolean);
+  if (badges.length === 0) return null;
+  return (
+    <div className="absolute top-3 left-3 flex flex-col gap-1">
+      {badges.map((b) => (
+        <span
+          key={b}
+          className={`text-[11px] font-bold px-2.5 py-1 rounded-full ${badgeColour[b] ?? "bg-stone-800"}`}
+          style={{ color: "#ffffff" }}
+        >
+          {b}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export function ProductCard({ product }: { product: Product }) {
   const addItem = useCartStore((s) => s.addItem);
 
@@ -31,14 +50,7 @@ export function ProductCard({ product }: { product: Product }) {
           className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
           sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 25vw"
         />
-        {product.badge && (
-          <span
-            className={`absolute top-3 left-3 text-[11px] font-bold px-2.5 py-1 rounded-full ${badgeColour[product.badge] ?? "bg-stone-800"}`}
-            style={{ color: "#ffffff" }}
-          >
-            {product.badge}
-          </span>
-        )}
+        <BadgePills badge={product.badge} />
         {!product.inStock && (
           <div className="absolute inset-0 bg-white/60 flex items-center justify-center">
             <span className="text-sm font-semibold text-stone-500 bg-white px-3 py-1 rounded-full border border-stone-200">Out of Stock</span>

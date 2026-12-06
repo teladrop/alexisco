@@ -20,10 +20,54 @@ interface ProductData {
   in_stock: boolean; published: boolean; related_slugs: string[];
 }
 
+const BADGE_OPTIONS = ["Bestseller", "New", "Sale"] as const;
+
+const BADGE_STYLES: Record<string, { bg: string; text: string; active: string }> = {
+  Bestseller: { bg: "bg-amber-50 border-amber-200 text-amber-700", text: "text-amber-700", active: "bg-amber-500 border-amber-500 text-white" },
+  New:        { bg: "bg-emerald-50 border-emerald-200 text-emerald-700", text: "text-emerald-700", active: "bg-emerald-600 border-emerald-600 text-white" },
+  Sale:       { bg: "bg-red-50 border-red-200 text-red-600", text: "text-red-600", active: "bg-red-600 border-red-600 text-white" },
+};
+
+function BadgePicker({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const selected = value ? value.split(",").map((s) => s.trim()).filter(Boolean) : [];
+
+  function toggle(badge: string) {
+    const next = selected.includes(badge)
+      ? selected.filter((b) => b !== badge)
+      : [...selected, badge];
+    onChange(next.join(","));
+  }
+
+  return (
+    <div className="space-y-2">
+      <div className="flex flex-wrap gap-2">
+        {BADGE_OPTIONS.map((b) => {
+          const on = selected.includes(b);
+          const s  = BADGE_STYLES[b];
+          return (
+            <button
+              key={b}
+              type="button"
+              onClick={() => toggle(b)}
+              className={`px-4 py-1.5 rounded-full border-2 text-xs font-bold transition-all duration-150 ${on ? s.active : s.bg}`}
+            >
+              {on ? "✓ " : ""}{b}
+            </button>
+          );
+        })}
+      </div>
+      {selected.length === 0 && (
+        <p className="text-xs text-[#64748B]">No badge — click to add one or more.</p>
+      )}
+    </div>
+  );
+}
+
 const EMPTY: ProductData = {
   slug:"", name:"", tagline:"", description:"", category_slug:"",
   price:"", compare_price:"", badge:"", images:[], variants:[],
   features:[], specs:[], in_stock:true, published:true, related_slugs:[],
+};
 };
 
 export function ProductForm({ initial, categories }: {
@@ -132,11 +176,8 @@ export function ProductForm({ initial, categories }: {
           <AdminField label="Compare Price (₦)" hint="Strike-through price for sales">
             <input type="number" className={adminInput} value={data.compare_price} onChange={(e) => set("compare_price", e.target.value)} />
           </AdminField>
-          <AdminField label="Badge">
-            <select className={adminSelect} value={data.badge} onChange={(e) => set("badge", e.target.value)}>
-              <option value="">None</option>
-              <option>Bestseller</option><option>New</option><option>Sale</option>
-            </select>
+          <AdminField label="Badge" hint="Select one or more">
+            <BadgePicker value={data.badge} onChange={(v) => set("badge", v)} />
           </AdminField>
           <div className="flex gap-6 items-center pt-6">
             <label className="flex items-center gap-2 text-sm font-medium text-[#14243D] cursor-pointer">
