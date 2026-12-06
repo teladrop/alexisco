@@ -127,15 +127,16 @@ export default async function ShopHomePage() {
       {/* Perks */}
       <section className="bg-white border-b border-stone-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-stone-100">
+          {/* Mobile: 2×2 card grid — Desktop: single row with dividers */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-stone-100 lg:divide-x lg:divide-stone-100 lg:gap-0 lg:bg-white">
             {perks.map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="flex items-center gap-3 px-5 py-5">
+              <div key={title} className="flex flex-col sm:flex-row items-start sm:items-center gap-3 bg-white px-4 py-5 lg:px-5">
                 <div className="w-9 h-9 rounded-lg bg-stone-100 flex items-center justify-center shrink-0">
                   <Icon className="w-4 h-4 text-stone-700" />
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-stone-900 leading-tight">{title}</p>
-                  <p className="text-xs text-stone-500">{desc}</p>
+                  <p className="text-xs text-stone-500 mt-0.5">{desc}</p>
                 </div>
               </div>
             ))}
