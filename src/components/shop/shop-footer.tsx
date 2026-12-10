@@ -12,7 +12,7 @@ export function ShopFooter() {
               <img
                 src="/alexisco/casalogo.png"
                 alt="Casa Haven"
-                className="h-12 w-auto object-contain brightness-0 invert"
+                className="h-8 w-auto object-contain brightness-0 invert"
               />
             </div>
             <p className="text-stone-400 text-sm leading-relaxed mb-5">
